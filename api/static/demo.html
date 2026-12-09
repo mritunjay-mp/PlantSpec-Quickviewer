@@ -87,12 +87,16 @@ const loadDemoBtn = document.getElementById("load-demo-btn");
 const fmt = (v) => (v == null || Number.isNaN(v)) ? "—" : Number(v).toFixed(3);
 
 // When embedded in Alchemy (/api/plantspec-quickviewer/), map /api/* to the proxy prefix.
+// Do not use path.startsWith("/api/") — Alchemy HTML rewrite breaks that string in <script>.
 function apiPath(path) {
   const root = window.location.pathname.replace(/\/$/, "");
   if (!root.includes("plantspec-quickviewer")) return path;
-  if (path.startsWith(root + "/") || path.startsWith("/api/plantspec-quickviewer/")) return path;
-  if (path.startsWith("/api/")) return root + path.slice(4);
-  return path;
+  if (path.startsWith(root + "/") || path === root) return path;
+
+  const parts = path.split("/").filter(Boolean);
+  if (parts[0] === "api") parts.shift();
+  if (parts[0] === "plantspec-quickviewer") parts.shift();
+  return parts.length ? `${root}/${parts.join("/")}` : root;
 }
 
 function setStatus(text, kind) {
