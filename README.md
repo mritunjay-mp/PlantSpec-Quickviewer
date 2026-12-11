@@ -176,7 +176,11 @@ python scripts/run_demo_analysis.py
 Results are written under `paper_figure_outputs/plantspec_quickviewer/runs/<timestamp>/` with
 `results_plot/`, `results_csv/`, and `stepwise/` folders.
 
-## Web demo + upload pipeline (Alchemy / Cloud Run)
+## Web demo + upload pipeline (Alchemy)
+
+In Alchemy the `api/` service runs on the ds-alchemy VM from `/home/mati/plantspec-quickviewer`
+(uvicorn on `127.0.0.1:8082`, started at boot by the `mati` user's crontab; log `/tmp/plantspec.log`).
+It no longer runs on Cloud Run.
 
 The `api/` service serves:
 
